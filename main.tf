@@ -27,5 +27,14 @@ resource "aws_lexv2models_bot" "lexv2models_bots" {
       version    = members.value.version
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      update = timeouts.value.update
+    }
+  }
 }
 

@@ -19,6 +19,10 @@ Optional:
         - id (required)
         - name (required)
         - version (required)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -40,6 +44,11 @@ EOT
       name       = string
       version    = string
     })))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      update = optional(string)
+    }))
   }))
 }
 
